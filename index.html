@@ -15,67 +15,64 @@
 
 body{
     height:100vh;
-    overflow:hidden;
     display:flex;
     justify-content:center;
     align-items:center;
     background:linear-gradient(135deg,#ff9ccf,#ffd6e8);
+    overflow:hidden;
 }
 
-/* Contenedor */
 .container{
     text-align:center;
     background:rgba(255,255,255,0.2);
     padding:50px;
     border-radius:25px;
-    backdrop-filter:blur(15px);
+    backdrop-filter:blur(12px);
     box-shadow:0 10px 40px rgba(255,105,180,0.4);
-    max-width:90%;
 }
 
 h1{
-    font-size:2.6rem;
+    font-size:2.5rem;
     color:white;
     margin-bottom:30px;
-    text-shadow:0 0 12px rgba(255,0,128,0.7);
 }
 
 .buttons{
     position:relative;
-    height:150px;
+    width:300px;
+    height:140px;
+    margin:auto;
 }
 
 button{
-    padding:15px 35px;
+    padding:14px 32px;
     font-size:1.2rem;
     border:none;
-    border-radius:50px;
+    border-radius:40px;
     cursor:pointer;
     position:absolute;
-    transition:.25s;
 }
 
 #yesBtn{
+    left:20px;
     background:linear-gradient(45deg,#ff4d88,#ff99cc);
     color:white;
-    left:25%;
-    box-shadow:0 0 15px rgba(255,0,128,0.7);
+    box-shadow:0 0 15px rgba(255,0,128,0.6);
 }
 
 #noBtn{
+    right:20px;
     background:#eee;
-    color:#444;
-    left:60%;
+    color:#333;
 }
 
 .success{
-    margin-top:25px;
-    font-size:1.7rem;
-    color:white;
     display:none;
+    margin-top:20px;
+    font-size:1.6rem;
+    color:white;
 }
 
-/* corazones */
 .heart{
     position:absolute;
     font-size:22px;
@@ -88,12 +85,10 @@ button{
     100%{transform:translateY(-10vh);opacity:0}
 }
 
-/* confeti */
 .confetti{
     position:absolute;
     width:8px;
     height:8px;
-    background:red;
     animation:fall 3s linear forwards;
 }
 
@@ -116,33 +111,41 @@ button{
     <div class="success">Sabía que dirías que sí Katita 💍✨</div>
 </div>
 
-<!-- Música (YouTube invisible) -->
-<iframe id="music" width="0" height="0"
-src="https://www.youtube.com/embed/5R1W2K1uU5E?autoplay=1&loop=1&playlist=5R1W2K1uU5E"
-frameborder="0" allow="autoplay"></iframe>
+<!-- AUDIO REAL (mejor que YouTube) -->
+<audio id="music" loop>
+    <source src="plis.mp3" type="audio/mpeg">
+</audio>
 
 <script>
-const noBtn = document.getElementById("noBtn");
-const yesBtn = document.getElementById("yesBtn");
-const success = document.querySelector(".success");
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const success=document.querySelector(".success");
+const music=document.getElementById("music");
 
-/* Botón NO huye (PC + celular) */
+/* BOTÓN NO — huye pero NO bloquea */
 function moverNo(){
-    const x = Math.random()*(window.innerWidth-120);
-    const y = Math.random()*(window.innerHeight-120);
+    const maxX=220;
+    const maxY=100;
+    const x=Math.random()*maxX;
+    const y=Math.random()*maxY;
     noBtn.style.left=x+"px";
     noBtn.style.top=y+"px";
 }
-noBtn.addEventListener("mouseover",moverNo);
-noBtn.addEventListener("touchstart",moverNo);
 
-/* Al presionar SÍ */
+noBtn.addEventListener("mouseenter",moverNo);
+noBtn.addEventListener("touchstart",(e)=>{
+    e.preventDefault();
+    moverNo();
+});
+
+/* BOTÓN SÍ */
 yesBtn.addEventListener("click",()=>{
     success.style.display="block";
     lanzarConfeti();
+    music.play().catch(()=>{});
 });
 
-/* Corazones flotando */
+/* Corazones */
 function heart(){
     const h=document.createElement("div");
     h.className="heart";
