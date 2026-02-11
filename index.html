@@ -6,94 +6,132 @@
 <title>Para Katita 💖</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
 
 body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#ff9ccf,#ffd6e8);
-    overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:black;
+color:white;
 }
+
+/* Fondo collage */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+url('foto1.jpg') center/cover no-repeat;
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url('foto2.jpg') center/cover no-repeat;
+opacity:0.25;
+z-index:-1;
+animation:fade 8s infinite alternate;
+}
+@keyframes fade{from{opacity:0.2}to{opacity:0.4}}
 
 .container{
-    text-align:center;
-    background:rgba(255,255,255,0.2);
-    padding:50px;
-    border-radius:25px;
-    backdrop-filter:blur(12px);
-    box-shadow:0 10px 40px rgba(255,105,180,0.4);
+text-align:center;
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 40px rgba(255,0,128,0.4);
 }
 
-h1{
-    font-size:2.5rem;
-    color:white;
-    margin-bottom:30px;
-}
+h1{font-size:2.4rem;margin-bottom:25px;}
 
-.buttons{
-    position:relative;
-    width:300px;
-    height:140px;
-    margin:auto;
-}
+.buttons{position:relative;height:140px;width:300px;margin:auto;}
 
 button{
-    padding:14px 32px;
-    font-size:1.2rem;
-    border:none;
-    border-radius:40px;
-    cursor:pointer;
-    position:absolute;
+position:absolute;
+padding:14px 32px;
+border:none;
+border-radius:40px;
+font-size:1.2rem;
+cursor:pointer;
+transition:.2s;
 }
 
 #yesBtn{
-    left:20px;
-    background:linear-gradient(45deg,#ff4d88,#ff99cc);
-    color:white;
-    box-shadow:0 0 15px rgba(255,0,128,0.6);
+left:20px;
+background:linear-gradient(45deg,#ff4d88,#ff99cc);
+color:white;
 }
 
 #noBtn{
-    right:20px;
-    background:#eee;
-    color:#333;
+right:20px;
+background:#eee;
+color:#333;
 }
 
 .success{
-    display:none;
-    margin-top:20px;
-    font-size:1.6rem;
-    color:white;
+display:none;
+margin-top:20px;
+font-size:1.6rem;
+animation:fadeIn 1s forwards;
 }
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-.heart{
-    position:absolute;
-    font-size:22px;
-    animation:float 6s linear infinite;
+/* Carta romántica */
+.letter{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:white;
+color:#333;
+padding:30px;
+border-radius:15px;
+width:320px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+transition:.5s;
+z-index:5;
 }
+.letter.show{transform:translate(-50%,-50%) scale(1);}
 
-@keyframes float{
-    0%{transform:translateY(100vh);opacity:0}
-    50%{opacity:1}
-    100%{transform:translateY(-10vh);opacity:0}
+/* Rosas */
+.rose{
+position:absolute;
+font-size:24px;
+animation:fall 6s linear infinite;
 }
-
-.confetti{
-    position:absolute;
-    width:8px;
-    height:8px;
-    animation:fall 3s linear forwards;
-}
-
 @keyframes fall{
-    to{transform:translateY(100vh) rotate(720deg);opacity:0}
+0%{transform:translateY(-10vh) rotate(0);opacity:1}
+100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* Brillo */
+.sparkle{
+position:absolute;
+width:6px;height:6px;
+background:white;
+border-radius:50%;
+animation:blink 1.5s infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* Confeti */
+.confetti{
+position:absolute;
+width:8px;height:8px;
+animation:fallConfetti 3s linear forwards;
+}
+@keyframes fallConfetti{
+to{transform:translateY(100vh) rotate(720deg);opacity:0}
 }
 </style>
 </head>
@@ -101,73 +139,109 @@ button{
 <body>
 
 <div class="container">
-    <h1>Katita 💖<br>¿Quieres ser mi San Valentín?</h1>
+<h1>Katita 💖<br>¿Quieres ser mi San Valentín?</h1>
 
-    <div class="buttons">
-        <button id="yesBtn">SÍ 💘</button>
-        <button id="noBtn">NO 🙈</button>
-    </div>
-
-    <div class="success">Sabía que dirías que sí Katita 💍✨</div>
+<div class="buttons">
+<button id="yesBtn">SÍ 💘</button>
+<button id="noBtn">NO 🙈</button>
 </div>
 
-<!-- AUDIO REAL (mejor que YouTube) -->
-<audio id="music" loop>
-    <source src="plis.mp3" type="audio/mpeg">
+<div class="success">Sabía que dirías que sí 💍✨</div>
+</div>
+
+<!-- Carta -->
+<div class="letter" id="letter">
+<h2>Para ti Katita 💌</h2>
+<p>
+Desde que llegaste a mi vida todo es más bonito.<br>
+Tu sonrisa ilumina mis días y mi corazón es tuyo.<br><br>
+¿Aceptas vivir esta historia conmigo? 💖
+</p>
+</div>
+
+<!-- Música automática -->
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b4d7c4f0.mp3?filename=romantic-love-ambient-11071.mp3">
 </audio>
 
 <script>
 const noBtn=document.getElementById("noBtn");
 const yesBtn=document.getElementById("yesBtn");
 const success=document.querySelector(".success");
+const letter=document.getElementById("letter");
 const music=document.getElementById("music");
 
-/* BOTÓN NO — huye pero NO bloquea */
+let scale=1;
+
+/* Botón NO se hace pequeño */
 function moverNo(){
-    const maxX=220;
-    const maxY=100;
-    const x=Math.random()*maxX;
-    const y=Math.random()*maxY;
-    noBtn.style.left=x+"px";
-    noBtn.style.top=y+"px";
+scale-=0.08;
+if(scale<0.4) scale=0.4;
+noBtn.style.transform=`scale(${scale})`;
+noBtn.style.left=Math.random()*220+"px";
+noBtn.style.top=Math.random()*100+"px";
 }
-
 noBtn.addEventListener("mouseenter",moverNo);
-noBtn.addEventListener("touchstart",(e)=>{
-    e.preventDefault();
-    moverNo();
-});
+noBtn.addEventListener("touchstart",(e)=>{e.preventDefault();moverNo();});
 
-/* BOTÓN SÍ */
+/* Botón SÍ */
 yesBtn.addEventListener("click",()=>{
-    success.style.display="block";
-    lanzarConfeti();
-    music.play().catch(()=>{});
+success.style.display="block";
+letter.classList.add("show");
+lanzarConfeti();
+crearPropuesta();
 });
-
-/* Corazones */
-function heart(){
-    const h=document.createElement("div");
-    h.className="heart";
-    h.innerHTML="💖";
-    h.style.left=Math.random()*100+"vw";
-    document.body.appendChild(h);
-    setTimeout(()=>h.remove(),6000);
-}
-setInterval(heart,400);
 
 /* Confeti */
 function lanzarConfeti(){
-    for(let i=0;i<120;i++){
-        const c=document.createElement("div");
-        c.className="confetti";
-        c.style.left=Math.random()*100+"vw";
-        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
-        c.style.animationDuration=(Math.random()*2+2)+"s";
-        document.body.appendChild(c);
-        setTimeout(()=>c.remove(),3000);
-    }
+for(let i=0;i<150;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
 }
+}
+
+/* Propuesta 💍 */
+function crearPropuesta(){
+let ring=document.createElement("div");
+ring.innerHTML="💍";
+ring.style.position="fixed";
+ring.style.fontSize="60px";
+ring.style.left="50%";
+ring.style.top="70%";
+ring.style.transform="translate(-50%,-50%) scale(0)";
+ring.style.transition="1s";
+document.body.appendChild(ring);
+setTimeout(()=>{ring.style.transform="translate(-50%,-50%) scale(1.3)";},100);
+}
+
+/* Rosas cayendo */
+function rose(){
+let r=document.createElement("div");
+r.className="rose";
+r.innerHTML="🌹";
+r.style.left=Math.random()*100+"vw";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),6000);
+}
+setInterval(rose,500);
+
+/* Brillos */
+function sparkle(){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1500);
+}
+setInterval(sparkle,200);
+
+/* Activar música si el navegador la bloquea */
+document.body.addEventListener("click",()=>{music.play().catch(()=>{});});
 </script>
 
 </body>
